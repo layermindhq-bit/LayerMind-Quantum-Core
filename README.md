@@ -1,10 +1,29 @@
-# LayerMind | MIND SHIELD - Quantum Core
+<div align="center">
+  <img src="https://avatars.githubusercontent.com/u/376440610?v=4" width="108" alt="LayerMind logo">
+  <h1>MIND SHIELD · Quantum Core</h1>
+  <p><strong>Reproducible post-quantum proof verification on X Layer Mainnet.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FF9630" alt="MIT license"></a>
+    <a href="https://web3.okx.com/explorer/x-layer/evm/post-quantum"><img src="https://img.shields.io/badge/network-X%20Layer%20Mainnet-252525" alt="X Layer Mainnet"></a>
+    <img src="https://img.shields.io/badge/scheme-ML--DSA--65-FF9630" alt="ML-DSA-65">
+    <img src="https://img.shields.io/badge/node-24.x-252525" alt="Node.js 24">
+  </p>
+  <p><a href="https://www.layermind.live/#shield/quantum">Live product</a> · <a href="https://www.layermind.live/#docs/quantum">Documentation</a> · <a href="https://x.com/LayerMindAI">LayerMind on X</a></p>
+</div>
 
-**Reproducible post-quantum proof verification for X Layer Mainnet.**
-
-[Live product](https://www.layermind.live/#shield/quantum) · [Documentation](https://www.layermind.live/#docs/quantum) · [LayerMind on X](https://x.com/LayerMindAI)
+---
 
 LayerMind brings onchain intelligence and security into one interface. Quantum Core is the post-quantum verification module built for the X Layer x Pump.fun hackathon. It validates ML-DSA-65 signatures using both the pinned X Layer SDK and the native mainnet verifier, and checks the binding between a registered launch proof and its token, creator and launch terms.
+
+## At a glance
+
+| Capability | Implementation |
+| --- | --- |
+| Signature verification | ML-DSA-65, local SDK plus X Layer native verifier |
+| Authentic launch proofs | Creator, token, launch terms and registry binding |
+| Tamper detection | Original and modified message verification |
+| Wallet readiness | Observable X Layer signing-policy checks |
+| Reproducibility | Pinned public test vectors, offline tests and mainnet reads |
 
 ## Architecture
 
@@ -60,4 +79,9 @@ Verification uses read-only `eth_call`, not a transaction broadcast. Linked proo
 - [Xeno contract references](https://xeno.cash/docs/contracts)
 - [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)
 
-Third-party components retain their upstream licenses. LayerMind source is provided for technical review; no additional redistribution license is granted by this draft.
+## Security and license
+
+- [Security policy](SECURITY.md)
+- [MIT License](LICENSE) — LayerMind's original code and documentation in this public Quantum Core repository.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — upstream licenses and fixture attribution.
+- The rest of the LayerMind platform is outside the scope of this repository and its license.
