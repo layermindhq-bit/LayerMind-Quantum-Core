@@ -16,6 +16,10 @@
 
 LayerMind brings onchain intelligence and security into one interface. Quantum Core is the post-quantum verification module built for the X Layer x Pump.fun hackathon. It validates ML-DSA-65 signatures using both the pinned X Layer SDK and the native mainnet verifier, and checks the binding between a registered launch proof and its token, creator and launch terms.
 
+## Demo walkthrough
+
+[Watch the hackathon demo (YouTube)](https://youtu.be/BvuWn8B5Y2w). The video walks through the live verifier, a registered proof and a changed-byte rejection, and the reproducible tests.
+
 ## At a glance
 
 | Capability | Implementation |
@@ -27,6 +31,27 @@ LayerMind brings onchain intelligence and security into one interface. Quantum C
 | Reproducibility | Pinned public test vectors, offline tests and mainnet reads |
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    I["Public proof, token, or wallet address"] --> UI["Quantum Core UI"]
+    UI --> V["Verification module"]
+    V --> P["Parse public proof / validate address"]
+    V --> B["Confirm chain 196 and pin block"]
+    P --> S["Pinned X Layer SDK"]
+    B --> R["Read-only X Layer RPC"]
+    R --> N["ML-DSA-65 native verifier"]
+    R --> X["Xeno factory and proof registries"]
+    R --> W["Network and signing-policy reads"]
+    X --> C["Launch terms and creator binding"]
+    S --> O["Compare evidence"]
+    N --> O
+    C --> O
+    W --> O
+    O --> E["Result with block, checks and sources"]
+```
+
+The proof and launch-term flows compare the SDK result with the native verifier; wallet readiness uses only observable policy information. The launch-term path also reads public transaction receipts and checks the registry binding. The diagram is a module-level overview, not a claim that each input invokes every branch. No funds, credentials or transaction signing are required.
 
 - **Proof parsing and verification:** `website/public/proof.js` — shared production proof formats and SDK verification.
 - **Mainnet evidence:** `website/quantum.mjs` — production verification logic, block pinning, launch proof binding and wallet policy reads.
@@ -85,6 +110,10 @@ Verification uses read-only `eth_call`, not a transaction broadcast. Linked proo
 - [X Layer post-quantum documentation](https://web3.okx.com/explorer/x-layer/evm/post-quantum)
 - [Xeno contract references](https://xeno.cash/docs/contracts)
 - [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development, review and non-sensitive issue reporting.
 
 ## Security and license
 
