@@ -11,5 +11,6 @@
     "verify": "node quantum-core/verify.mjs",
     "verify:all": "node quantum-core/verify.mjs --all"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "version": "0.1.0"
 }

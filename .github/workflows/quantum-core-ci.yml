@@ -1,0 +1,39 @@
+name: Quantum Core CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mainnet:
+        description: Also run read-only live X Layer verification
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Reproducible verification tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Rebuild pinned public dependencies
+        run: npm run setup
+      - name: Run offline fixture and integrity checks
+        run: npm test
+      - name: Run optional live mainnet reads
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mainnet }}
+        run: npm run verify

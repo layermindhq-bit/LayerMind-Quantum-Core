@@ -8,6 +8,7 @@
     <img src="https://img.shields.io/badge/scheme-ML--DSA--65-FF9630" alt="ML-DSA-65">
     <img src="https://img.shields.io/badge/node-24.x-252525" alt="Node.js 24">
   </p>
+  <p><a href="https://github.com/layermindhq-bit/LayerMind-Quantum-Core/actions/workflows/quantum-core-ci.yml"><img src="https://github.com/layermindhq-bit/LayerMind-Quantum-Core/actions/workflows/quantum-core-ci.yml/badge.svg?branch=main&amp;event=push" alt="Quantum Core CI status"></a></p>
   <p><a href="https://www.layermind.live/#shield/quantum">Live product</a> · <a href="https://www.layermind.live/#docs/quantum">Documentation</a> · <a href="https://x.com/LayerMindAI">LayerMind on X</a></p>
 </div>
 
@@ -57,6 +58,12 @@ curl -s https://rpc.xlayer.tech -H "content-type: application/json" --data-binar
 ```
 
 Expected 32-byte results end in 1 (valid) and 0 (invalid), respectively.
+
+### Continuous integration and releases
+
+The [CI workflow](.github/workflows/quantum-core-ci.yml) builds the pinned public dependencies and runs offline verification tests on pushes and pull requests. The linked badge reports the actual GitHub Actions result. The optional live check is manually triggered and performs read-only RPC requests. No secrets or deploy permissions are configured in this workflow.
+
+See the [changelog](CHANGELOG.md) and [versioned releases](https://github.com/layermindhq-bit/LayerMind-Quantum-Core/releases) for reviewable snapshots.
 
 ## Recorded mainnet evidence
 
