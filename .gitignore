@@ -1,0 +1,13 @@
+# Secrets and local files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+node_modules/
+website/public/pqc/
+*.log
+.DS_Store
+Thumbs.db

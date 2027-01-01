@@ -1,0 +1,12 @@
+{
+  "name": "layermind-quantum-core",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "24.x"},
+  "scripts": {
+    "setup": "node quantum-core/vendor.mjs --write",
+    "test": "node website/checks-quantum.mjs",
+    "verify": "node quantum-core/verify.mjs",
+    "verify:all": "node quantum-core/verify.mjs --all"
+  }
+}

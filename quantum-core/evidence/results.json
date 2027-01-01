@@ -1,0 +1,165 @@
+{
+ "chainId": 196,
+ "rpc": "https://rpc.xlayer.tech",
+ "verifier": "0x786c617965720000000000000000000000000100",
+ "block": {
+  "number": 80052857,
+  "hash": "0xf0fb535c9c8f9b97f49cb30ecce0d5ade2b3e4fe83e0bb5fc9d82ecb5d881c08",
+  "time": "2027-01-01T16:44:53.000Z"
+ },
+ "fixture": {
+  "source": "okx/xlayer-sdk 82c58dd, Wycheproof ML-DSA-65 verify, group 1, tcId 1",
+  "results": [
+   {
+    "block": 80052857,
+    "message": "0x48656c6c6f20776f726c64",
+    "name": "original",
+    "local": "valid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   {
+    "block": 80052857,
+    "message": "0x48656c6c6f20776f726c00",
+    "name": "final byte 00",
+    "local": "invalid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "block": 80051459,
+    "message": "0x48656c6c6f20776f726c64",
+    "name": "original",
+    "local": "valid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000001"
+   },
+   {
+    "block": 80051459,
+    "message": "0x48656c6c6f20776f726c00",
+    "name": "final byte 00",
+    "local": "invalid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ]
+ },
+ "activation": [
+  {
+   "block": 79226999,
+   "answer": "0x"
+  },
+  {
+   "block": 79227000,
+   "answer": "0x"
+  },
+  {
+   "block": 79229499,
+   "answer": "0x"
+  },
+  {
+   "block": 79229500,
+   "answer": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  }
+ ],
+ "launchTerms": [
+  {
+   "name": "XENO",
+   "token": "0x69d144e18322b8e128c881f0947c76d4001fc9e9",
+   "state": "valid",
+   "block": 80052858,
+   "proofTransaction": "0x598f5bf09740738a5cc94fbaab044ed74254d5c34ed7c809ebdcdc2a6aed5682",
+   "proofBlock": 79959826,
+   "registry": "0x149a6d8c368ed50e0e08d0c5c250bab779cad1a2",
+   "digest": "0x58c53f831e654c7567d6462f58f11fc467abc3e7bd3579442481795ed35972aa",
+   "checks": [
+    {
+     "ok": true,
+     "title": "Terms match the launch",
+     "detail": "The launch data hashes to the value stored by the Xeno launch contract."
+    },
+    {
+     "ok": true,
+     "title": "Signature covers this token",
+     "detail": "The signed digest binds chain 196, this token, its creator, the Xeno contracts and the launch terms."
+    },
+    {
+     "ok": true,
+     "title": "Key matches the registry",
+     "detail": "The public key hashes to the fingerprint stored onchain."
+    },
+    {
+     "ok": true,
+     "title": "Key belongs to the creator",
+     "detail": "The creator address sent the proof transaction to the registry."
+    },
+    {
+     "ok": true,
+     "title": "Signature verified",
+     "detail": "The pinned SDK and X Layer both returned valid at this block."
+    }
+   ],
+   "changedByte": {
+    "local": "invalid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  {
+   "name": "PONCHO",
+   "token": "0x81bda6fdc84129025348c511d89956686844dc34",
+   "state": "valid",
+   "block": 80052860,
+   "proofTransaction": "0x505be1a23c556d4ed31e90ee3249bcde3d286834441b88b08f9314f134279866",
+   "proofBlock": 80044367,
+   "registry": "0xddd718b23482d8f3169d995b74fbd9b90e44692f",
+   "digest": "0x62641e784455f50db49e5700340043c8ae5a89791f47989dfdfd3849414a2be3",
+   "checks": [
+    {
+     "ok": true,
+     "title": "Terms match the launch",
+     "detail": "The launch data hashes to the value stored by the Xeno launch contract."
+    },
+    {
+     "ok": true,
+     "title": "Signature covers this token",
+     "detail": "The signed digest binds chain 196, this token, its creator, the Xeno contracts and the launch terms."
+    },
+    {
+     "ok": true,
+     "title": "Key matches the registry",
+     "detail": "The public key hashes to the fingerprint stored onchain."
+    },
+    {
+     "ok": true,
+     "title": "Key belongs to the creator",
+     "detail": "The launch transaction of the creator committed to this key."
+    },
+    {
+     "ok": true,
+     "title": "Signature verified",
+     "detail": "The pinned SDK and X Layer both returned valid at this block."
+    }
+   ],
+   "changedByte": {
+    "local": "invalid",
+    "answer": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  {
+   "name": "LYMIND",
+   "token": "0xb9219aa968f049e7bd14ce37bca82d6f82bde236",
+   "state": "unsigned",
+   "block": 80052860,
+   "proofTransaction": null,
+   "proofBlock": null,
+   "registry": null,
+   "digest": null,
+   "checks": []
+  }
+ ],
+ "vectors": {
+  "total": 210,
+  "context": 7,
+  "length": 7,
+  "asked": 196,
+  "agree": 196,
+  "expected": 196,
+  "differ": []
+ }
+}
